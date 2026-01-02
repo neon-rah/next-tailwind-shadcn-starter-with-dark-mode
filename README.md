@@ -1,93 +1,113 @@
-# Next.js Starter Professional - Tailwind v4 & shadcn/ui
+# Starter Next.js Professionnel - Architecture Scale & Design Premium
 
-Ce projet est un starter kit complet, professionnel et prêt pour la production, utilisant les dernières technologies frontend.
+Ce projet est un starter kit complet pour Next.js (App Router), conçu pour la performance, l'esthétique et la maintenabilité.
+Il intègre les dernières technologies web (Tailwind CSS v4, OKLCH Colors) et une bibliothèque de composants robuste (shadcn/ui).
 
-## 🚀 Technologies
+## 🚀 Stack Technique
 
-- **Framework** : [Next.js 15+ (App Router)](https://nextjs.org)
-- **Styles** : [Tailwind CSS v4](https://tailwindcss.com) (Configuration pure CSS)
-- **UI Kit** : [shadcn/ui](https://ui.shadcn.com) (Compatible)
-- **Icônes** : [Lucide React](https://lucide.dev)
-- **Validation** : Zod & React Hook Form
-- **Thème** : `next-themes` (Light/Dark mode)
+- **Framework**: [Next.js 15+](https://nextjs.org) (App Router)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com) (CSS-first configuration)
+- **UI Library**: [shadcn/ui](https://ui.shadcn.com) (Composants réutilisables)
+- **Icônes**: [Lucide React](https://lucide.dev)
+- **Gestion de Formulaires**: React Hook Form + Zod
+- **Notifications**: Sonner
 
-## 🎨 Architecture & Design
+## 🎨 Système de Design & Thèmes
 
-### Structure du Projet
+Le projet utilise une approche moderne basée sur les **CSS Variables** et l'espace colorimétrique **OKLCH** pour des couleurs vibrantes et accessibles.
 
-```
-src/
-├── app/                  # Pages et Layouts (App Router)
-├── components/
-│   ├── ui/               # Composants shadcn atomiques (Button, Card, etc.)
-│   └── common/           # Composants composés ou widgets (ThemeToggle, etc.)
-├── hooks/                # Hooks personnalisés
-├── lib/                  # Utilitaires (cn, api helpers)
-├── providers/            # Providers React (Theme, Auth, etc.)
-└── styles/
-    └── globals.css       # Configuration Tailwind v4 et Thèmes CSS Variables
-```
+### Palette de Couleurs
+- **Primaire (Violet)**: Élégance et modernité.
+- **Secondaire (Turquoise)**: Fraîcheur et contraste.
+- **Accent (Bleu)**: Points d'intérêts visuels.
 
-### Thème & Couleurs
-
-Le thème est géré entièrement via **CSS Variables** dans `globals.css`, sans fichier de configuration JavaScript complexe pour les couleurs.
-
-- **Primary** : Violet vibrant (Lumière) / Violet clair (Sombre)
-- **Secondary** : Turquoise/Bleu
-- **Modes** : Support natif du mode Clair/Sombre et Préférence Système via `prefers-color-scheme`.
-
-Pour changer les couleurs, modifiez simplement les valeurs HSL dans `src/app/globals.css` :
+### Configuration du Thème (`globals.css`)
+Le thème est entièrement configuré dans `src/app/globals.css`.
+Nous utilisons des variables CSS pour définir les couleurs, ce qui permet un basculement instantané et sans flash (FOUC) entre le mode clair et sombre.
 
 ```css
 :root {
+  --primary-500: 60.1% 0.239 288.23; /* OKLCH Value */
   /* ... */
-  --primary: 262 83% 58%; /* Modifier ici */
 }
 ```
 
-### Animations
+Pour modifier une couleur, ajustez simplement les valeurs OKLCH dans `:root` (Light) ou `.dark` (Dark).
 
-Des animations natives CSS sont configurées via `@theme` dans `globals.css` :
-- `animate-fade-in`
-- `animate-slide-in`
-- `animate-scale-in`
+### Mode Sombre / Clair
+Le basculement de thème est géré par `next-themes`.
+- Persistance via `localStorage`.
+- Support de la préférence système (`prefers-color-scheme`).
+- Composant `ThemeToggle` inclus.
 
-## 🛠 Installation & Démarrage
+## 📂 Structure du Projet
 
-1. **Installer les dépendances**
-   ```bash
-   pnpm install
-   # ou
-   npm install
-   ```
+```
+src/
+├── app/
+│   ├── globals.css      # Définition du thème et styles globaux
+│   ├── layout.tsx       # Layout racine (ThemeProvider, Font)
+│   └── page.tsx         # Page de démonstration
+├── components/
+│   ├── ui/              # Composants atomiques (shadcn/ui)
+│   ├── theme-provider.tsx
+│   └── theme-toggle.tsx
+└── lib/
+    └── utils.ts         # Utilitaires (cn, clsx)
+```
 
-2. **Lancer le serveur de développement**
-   ```bash
-   pnpm dev
-   ```
+## 🛠️ Utilisation
 
-3. **Build pour la production**
-   ```bash
-   pnpm build
-   pnpm start
-   ```
+### Installation
 
-## 📦 Composants Inclus
+```bash
+pnpm install
+# ou
+npm install
+```
 
-Le starter inclut une sélection de composants essentiels de `shadcn/ui` pré-configurés :
+### Lancement en développement
 
-- **Basiques** : Button, Badge, Skeleton, Separator
-- **Formulaires** : Input, Textarea, Select, Label, Form (Zod)
-- **Feedback** : Alert, Toast (Sonner)
-- **Overlay** : Dialog (Modal), Popover, DropdownMenu
-- **Layout** : Card
+```bash
+pnpm dev
+# ou
+npm run dev
+```
 
-## 📝 Bonnes Pratiques
+Visitez [http://localhost:3000](http://localhost:3000).
 
-- **Séparation** : Utilisez `components/ui` uniquement pour les composants de base. Créez vos composants métier dans un dossier séparé.
-- **Accessibilité** : Tous les composants respectent les standards WAI-ARIA (via Radix UI).
-- **Performance** : Utilisation de composants Server Components par défaut quand c'est possible.
+### Utilisation des Composants
+
+Tous les composants UI sont dans `src/components/ui`. Ils sont modulaires et peuvent être modifiés directement.
+
+Exemple d'utilisation d'un bouton "Premium" :
+
+```tsx
+import { Button } from "@/components/ui/button"
+
+export default function MyComponent() {
+  return (
+    <Button variant="premium" size="lg">
+      Action Principale
+    </Button>
+  )
+}
+```
+
+## 🧩 Composants Inclus
+
+- **Button**: Variantes default, outline, ghost, premium, destructif.
+- **Card**: Conteneurs avec styles glassmorphism possibles.
+- **Input / Textarea / Select**: Champs de formulaire stylisés.
+- **Dialog (Modal)**: Fenêtres modales accessibles.
+- **DropdownMenu**: Menus déroulants.
+- **Toast**: Notifications via `sonner`.
+- **Skeleton**: États de chargement.
+- **Badge**: Indicateurs de statut.
+
+## 🤝 Contribution
+
+Contributions bienvenues ! Assurez-vous de respecter les conventions de nommage et l'architecture "Atomic Design" simplifiée.
 
 ---
-
-*Développé avec ❤️ pour des interfaces modernes et performantes.*
+*Généré par Antigravity Assistant.*
