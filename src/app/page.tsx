@@ -1,260 +1,348 @@
 "use client";
 
-import React, { useState } from "react";
-import { ThemeToggle } from "@/components/theme-toggle";
+import React from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { toast } from "sonner";
-import { Loader2, Zap, LayoutDashboard, Settings, User, CheckCircle2 } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { 
+  Palette, 
+  Zap, 
+  Code, 
+  CheckCircle, 
+  Github, 
+  Terminal,
+  Moon,
+  Sun,
+  Layers,
+  Component,
+  Sparkles
+} from "lucide-react";
 
-export default function Home() {
-  const [formLoading, setFormLoading] = useState(false);
-
-  const handleFormSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormLoading(true);
-    setTimeout(() => {
-      setFormLoading(false);
-      toast.success("Message envoyé avec succès !", {
-        description: "Nous reviendrons vers vous très prochainement.",
-      });
-    }, 1500);
-  };
+export default function DocumentationPage() {
+  const colors = [
+    { name: "Primary", value: "bg-primary", text: "text-primary-foreground", var: "--primary" },
+    { name: "Secondary", value: "bg-secondary", text: "text-secondary-foreground", var: "--secondary" },
+    { name: "Accent", value: "bg-accent", text: "text-accent-foreground", var: "--accent" },
+    { name: "Muted", value: "bg-muted", text: "text-muted-foreground", var: "--muted" },
+  ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
-      {/* Navbar */}
-      <header className="fixed w-full top-0 z-50 border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-bold text-lg shadow-lg">
-              S
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Header */}
+      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container flex h-16 items-center justify-between px-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-gradient-to-br from-primary to-secondary">
+              <Sparkles className="h-5 w-5 text-white" />
             </div>
-            <span className="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">StarterPro</span>
+            <div>
+              <h1 className="text-xl font-bold">Nexus Starter</h1>
+              <p className="text-xs text-muted-foreground">v2.0</p>
+            </div>
           </div>
+          
           <div className="flex items-center gap-4">
-            <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-muted-foreground">
-              <a href="#" className="hover:text-primary transition-colors">Documentation</a>
-              <a href="#" className="hover:text-primary transition-colors">Composants</a>
-              <a href="#" className="hover:text-primary transition-colors">GitHub</a>
-            </nav>
+            <a 
+              href="https://github.com" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="hidden sm:flex items-center gap-2 text-sm hover:text-primary transition-colors"
+            >
+              <Github className="h-4 w-4" />
+              GitHub
+            </a>
             <ThemeToggle />
           </div>
         </div>
       </header>
 
-      <main className="container mx-auto px-4 pt-32 pb-20">
-        {/* Hero Section */}
-        <section className="flex flex-col items-center text-center space-y-8 mb-24 animate-in fade-in slide-in-from-bottom-8 duration-700">
-          <Badge variant="soft" className="px-4 py-1.5 text-sm rounded-full mb-4">
-            ✨ Nouvelle Version 2.0 Disponible
+      <main className="container px-4 py-12">
+        {/* Hero */}
+        <div className="mb-16 text-center">
+          <Badge className="mb-4 bg-secondary/20 text-secondary-foreground border-secondary/30">
+            <Zap className="mr-2 h-3 w-3" />
+            Next.js 15 + Tailwind v4
           </Badge>
-          <h1 className="text-4xl md:text-7xl font-extrabold tracking-tight max-w-4xl leading-tight">
-            Construisez des apps <br className="hidden md:block" />
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent">
-              exceptionnelles
-            </span>
+          
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
+            Documentation du <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Starter Kit</span>
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
-            Un starter kit professionnel avec Next.js 15, Tailwind v4 et shadcn/ui. 
-            Pensé pour l'expérience utilisateur, optimisé pour la production.
+          
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
+            Un template moderne avec shadcn/ui, mode dark/light automatique et palette OKLCH
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 mt-8">
-            <Button size="lg" variant="premium" className="h-12 px-8 text-base shadow-primary/25 shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300">
-              Commencer maintenant
-              <Zap className="ml-2 h-4 w-4 fill-white" />
+          
+          <div className="flex flex-wrap gap-4 justify-center">
+            <Button size="lg" className="gap-2">
+              <Terminal className="h-4 w-4" />
+              Commencer
             </Button>
-            <Button size="lg" variant="outline" className="h-12 px-8 text-base">
-              Voir la documentation
+            <Button size="lg" variant="outline" className="gap-2">
+              <Code className="h-4 w-4" />
+              Voir le code
             </Button>
           </div>
-        </section>
+        </div>
 
-        {/* Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
-          <Card className="group hover:border-primary/50 transition-colors duration-300">
+        {/* Features */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          <Card className="border-primary/20">
             <CardHeader>
-              <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                <LayoutDashboard className="h-6 w-6 text-primary" />
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                <Palette className="h-6 w-6 text-primary" />
               </div>
-              <CardTitle>Architecture Moderne</CardTitle>
+              <CardTitle>Theme System</CardTitle>
               <CardDescription>
-                Structure claire et séparation des responsabilités. Code propre et maintenable dès le premier jour.
+                Palette OKLCH avec violet, turquoise vibrant et corail
               </CardDescription>
             </CardHeader>
           </Card>
-          <Card className="group hover:border-secondary/50 transition-colors duration-300">
+
+          <Card className="border-secondary/20">
             <CardHeader>
-              <div className="h-12 w-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                <Settings className="h-6 w-6 text-secondary" />
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-secondary/10">
+                <Component className="h-6 w-6 text-secondary" />
               </div>
-              <CardTitle>Theme System OKLCH</CardTitle>
+              <CardTitle>Composants</CardTitle>
               <CardDescription>
-                Palette de couleurs générée dynamiquement avec OKLCH pour une vibrance parfaite en Light et Dark mode.
+                shadcn/ui intégré avec +40 composants accessibles
               </CardDescription>
             </CardHeader>
           </Card>
-          <Card className="group hover:border-accent/50 transition-colors duration-300">
+
+          <Card className="border-accent/20">
             <CardHeader>
-              <div className="h-12 w-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                <CheckCircle2 className="h-6 w-6 text-accent" />
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10">
+                <Layers className="h-6 w-6 text-accent" />
               </div>
-              <CardTitle>Shadcn UI + Icons</CardTitle>
+              <CardTitle>Dark/Light Mode</CardTitle>
               <CardDescription>
-                Collection complète de composants accessibles et icônes Lucide. Prêt à l'emploi.
+                Basculer automatiquement selon les préférences système
               </CardDescription>
             </CardHeader>
           </Card>
         </div>
 
-        {/* Interactive Demo Section */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        {/* Palette Colors */}
+        <section className="mb-16">
+          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
+            <Palette className="h-6 w-6 text-primary" />
+            Palette de Couleurs
+          </h2>
           
-          <div className="space-y-8">
-            <div className="space-y-4">
-              <h2 className="text-3xl font-bold tracking-tight">Composants Premium</h2>
-              <p className="text-muted-foreground">
-                Une suite complète de composants React conçus pour s'intégrer parfaitement 
-                à votre design system.
-              </p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            {colors.map((color) => (
+              <div key={color.name} className="space-y-2">
+                <div className={`h-24 rounded-lg ${color.value} ${color.text} flex items-center justify-center font-medium`}>
+                  {color.name}
+                </div>
+                <p className="text-sm text-muted-foreground text-center">{color.var}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-lg border p-6 bg-muted/30">
+            <h3 className="font-semibold mb-4">Couleurs OKLCH</h3>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <div className="space-y-2">
+                <div className="h-6 rounded bg-primary-500"></div>
+                <p className="text-xs">Primary 500</p>
+              </div>
+              <div className="space-y-2">
+                <div className="h-6 rounded bg-secondary-500"></div>
+                <p className="text-xs">Secondary 500</p>
+              </div>
+              <div className="space-y-2">
+                <div className="h-6 rounded bg-accent-500"></div>
+                <p className="text-xs">Accent 500</p>
+              </div>
             </div>
+          </div>
+        </section>
 
-            <div className="grid gap-4">
-              <Alert variant="success" className="bg-green-50/50 dark:bg-green-900/10 border-green-200 dark:border-green-900">
-                 <CheckCircle2 className="h-4 w-4 text-green-600 dark:text-green-400" />
-                 <AlertTitle className="text-green-800 dark:text-green-300">Tout est opérationnel</AlertTitle>
-                 <AlertDescription className="text-green-700 dark:text-green-400">
-                   Le système de composants est prêt à être utilisé dans votre application.
-                 </AlertDescription>
-              </Alert>
+        <Separator className="my-12" />
 
+        {/* Components Demo */}
+        <section className="mb-16">
+          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
+            <Component className="h-6 w-6 text-secondary" />
+            Composants Disponibles
+          </h2>
+
+          <Tabs defaultValue="buttons" className="mb-8">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="buttons">Boutons</TabsTrigger>
+              <TabsTrigger value="inputs">Formulaires</TabsTrigger>
+              <TabsTrigger value="feedback">Feedback</TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="buttons" className="space-y-6 pt-6">
               <div className="flex flex-wrap gap-4">
-                <Button variant="default">Primary</Button>
+                <Button>Default</Button>
                 <Button variant="secondary">Secondary</Button>
                 <Button variant="destructive">Destructive</Button>
                 <Button variant="outline">Outline</Button>
                 <Button variant="ghost">Ghost</Button>
                 <Button variant="link">Link</Button>
               </div>
+              
+              <div className="flex flex-wrap gap-2">
+                <Badge>Default</Badge>
+                <Badge variant="secondary">Secondary</Badge>
+                <Badge variant="outline">Outline</Badge>
+                <Badge variant="destructive">Destructive</Badge>
+              </div>
+            </TabsContent>
+            
+            <TabsContent value="inputs" className="space-y-6 pt-6">
+              <div className="space-y-4 max-w-md">
+                <Input placeholder="Entrez votre email" />
+                <Input placeholder="Mot de passe" type="password" />
+                <div className="flex items-center space-x-2">
+                  <Switch id="airplane-mode" />
+                  <label htmlFor="airplane-mode">Mode avion</label>
+                </div>
+              </div>
+            </TabsContent>
+            
+            <TabsContent value="feedback" className="space-y-6 pt-6">
+              <Alert>
+                <CheckCircle className="h-4 w-4" />
+                <AlertTitle>Succès</AlertTitle>
+                <AlertDescription>
+                  Opération réussie avec succès.
+                </AlertDescription>
+              </Alert>
+              
+              <Alert variant="destructive">
+                <CheckCircle className="h-4 w-4" />
+                <AlertTitle>Erreur</AlertTitle>
+                <AlertDescription>
+                  Une erreur s'est produite lors du traitement.
+                </AlertDescription>
+              </Alert>
+            </TabsContent>
+          </Tabs>
+        </section>
 
-               <div className="flex gap-4 items-center">
-                 <Badge variant="default">Nouveau</Badge>
-                 <Badge variant="secondary">En cours</Badge>
-                 <Badge variant="outline">Terminé</Badge>
-                 <Badge variant="destructive">Erreur</Badge>
-               </div>
-            </div>
-
-            <Card className="bg-gradient-to-br from-card to-muted/50">
-              <CardHeader>
-                  <CardTitle>Dialog & Interactions</CardTitle>
-                  <CardDescription>Testez les fenêtres modales et les popups.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                  <Dialog>
-                    <DialogTrigger asChild>
-                      <Button variant="outline" className="w-full">Ouvrir la modale de démo</Button>
-                    </DialogTrigger>
-                    <DialogContent>
-                      <DialogHeader>
-                        <DialogTitle>Confirmation d'action</DialogTitle>
-                        <DialogDescription>
-                          Voulez-vous vraiment effectuer cette action ? Cette opération est irréversible.
-                        </DialogDescription>
-                      </DialogHeader>
-                      <div className="py-4">
-                        <p className="text-sm text-foreground">Contenu de la modale ici...</p>
-                      </div>
-                      <DialogFooter>
-                        <Button variant="outline">Annuler</Button>
-                        <Button variant="default">Confirmer</Button>
-                      </DialogFooter>
-                    </DialogContent>
-                  </Dialog>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Form Demo */}
-          <Card className="shadow-2xl border-primary/10">
+        {/* Theme Toggle Demo */}
+        <section className="mb-16">
+          <Card className="border-2">
             <CardHeader>
-              <CardTitle>Créer un compte</CardTitle>
+              <CardTitle className="flex items-center gap-2">
+                <Moon className="h-5 w-5 text-muted-foreground" />
+                <Sun className="h-5 w-5 text-muted-foreground" />
+                Mode Dark/Light
+              </CardTitle>
               <CardDescription>
-                Exemple de formulaire stylisé avec validation et feedback.
+                Testez le toggle de thème en direct
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handleFormSubmit} className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Prénom</label>
-                    <Input placeholder="John" required />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Nom</label>
-                    <Input placeholder="Doe" required />
-                  </div>
+              <div className="flex flex-col items-center justify-center gap-6 p-8">
+                <div className="text-4xl">
+                  <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                    Aa
+                  </span>
                 </div>
                 
-                <div className="space-y-2">
-                  <label className="text-sm font-medium leading-none">Email</label>
-                  <Input type="email" placeholder="john@example.com" required />
+                <div className="flex items-center gap-4">
+                  <div className="text-sm text-muted-foreground">Light</div>
+                  <ThemeToggle />
+                  <div className="text-sm text-muted-foreground">Dark</div>
                 </div>
-
-                <div className="space-y-2">
-                  <label className="text-sm font-medium leading-none">Rôle</label>
-                  <Select>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Sélectionnez un rôle" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="dev">Développeur</SelectItem>
-                      <SelectItem value="design">Designer</SelectItem>
-                      <SelectItem value="manager">Manager</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-sm font-medium leading-none">Bio</label>
-                  <Textarea placeholder="Dites-nous en plus sur vous..." className="resize-none" />
-                </div>
-
-                <Button type="submit" className="w-full" disabled={formLoading} variant="premium">
-                  {formLoading ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Traitement...
-                    </>
-                  ) : (
-                    "Créer le compte"
-                  )}
-                </Button>
-              </form>
+                
+                <p className="text-sm text-center text-muted-foreground max-w-md">
+                  Le thème s'adapte automatiquement aux préférences de votre système.
+                  Essayez de basculer entre les modes pour voir les changements.
+                </p>
+              </div>
             </CardContent>
-            <CardFooter className="bg-muted/50 px-6 py-4">
-              <p className="text-xs text-muted-foreground text-center w-full">
-                En cliquant sur créer, vous acceptez nos termes et conditions.
-              </p>
-            </CardFooter>
           </Card>
+        </section>
 
+        {/* Installation */}
+        <section className="rounded-lg bg-gradient-to-br from-primary/5 to-secondary/5 border p-8">
+          <h2 className="text-2xl font-bold mb-4">Installation Rapide</h2>
+          
+          <div className="space-y-4">
+            <div className="rounded-lg bg-black text-white p-4 font-mono text-sm">
+              <code>npx create-next-app@latest my-app --template nexus-starter</code>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <h3 className="font-semibold">Dépendances</h3>
+                <ul className="space-y-1 text-sm text-muted-foreground">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-3 w-3 text-green-500" />
+                    Next.js 15
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-3 w-3 text-green-500" />
+                    Tailwind CSS v4
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-3 w-3 text-green-500" />
+                    shadcn/ui
+                  </li>
+                </ul>
+              </div>
+              
+              <div className="space-y-2">
+                <h3 className="font-semibold">Fonctionnalités</h3>
+                <ul className="space-y-1 text-sm text-muted-foreground">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-3 w-3 text-green-500" />
+                    Theme System OKLCH
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-3 w-3 text-green-500" />
+                    Dark/Light Mode
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-3 w-3 text-green-500" />
+                    Composants accessibles
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
 
-      <footer className="border-t bg-muted/30">
-        <div className="container mx-auto px-4 py-8 flex items-center justify-between text-muted-foreground text-sm">
-          <p>© 2026 Next.js Starter. Tous droits réservés.</p>
-          <div className="flex gap-4">
-              <a href="#" className="hover:text-foreground">Confidentialité</a>
-              <a href="#" className="hover:text-foreground">Termes</a>
+      {/* Footer */}
+      <footer className="border-t py-8 mt-12">
+        <div className="container px-4">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="flex items-center gap-3">
+              <div className="h-8 w-8 rounded-md bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                <Sparkles className="h-4 w-4 text-white" />
+              </div>
+              <div>
+                <p className="font-medium">Nexus Starter</p>
+                <p className="text-sm text-muted-foreground">Template Next.js moderne</p>
+              </div>
+            </div>
+            
+            <div className="flex items-center gap-6">
+              <a href="#" className="text-sm hover:text-primary transition-colors">Docs</a>
+              <a href="#" className="text-sm hover:text-secondary transition-colors">GitHub</a>
+              <a href="#" className="text-sm hover:text-accent transition-colors">Changelog</a>
+            </div>
           </div>
+          
+          <Separator className="my-6" />
+          
+          <p className="text-center text-sm text-muted-foreground">
+            MIT License © 2024. Starter kit développé avec ❤️ pour la communauté.
+          </p>
         </div>
       </footer>
     </div>
