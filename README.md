@@ -1,113 +1,73 @@
-# Starter Next.js Professionnel - Architecture Scale & Design Premium
+# ⚡ Neon Starter - Next.js 16 & Tailwind CSS v4
 
-Ce projet est un starter kit complet pour Next.js (App Router), conçu pour la performance, l'esthétique et la maintenabilité.
-Il intègre les dernières technologies web (Tailwind CSS v4, OKLCH Colors) et une bibliothèque de composants robuste (shadcn/ui).
+![Neon Starter Header](./public/image.png)
 
-## 🚀 Stack Technique
+**Neon Starter** est un template moderne et ultra-performant conçu pour accélérer le développement de vos applications web. Propulsé par les dernières technologies de l'écosystème React, il offre une base solide, accessible et esthétiquement époustouflante.
 
-- **Framework**: [Next.js 15+](https://nextjs.org) (App Router)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com) (CSS-first configuration)
-- **UI Library**: [shadcn/ui](https://ui.shadcn.com) (Composants réutilisables)
-- **Icônes**: [Lucide React](https://lucide.dev)
-- **Gestion de Formulaires**: React Hook Form + Zod
-- **Notifications**: Sonner
+## 🚀 Fonctionnalités Clés
 
-## 🎨 Système de Design & Thèmes
+- **Next.js 16 (App Router)** : Utilisation de la dernière architecture avec support de Turbopack.
+- **Tailwind CSS v4** : Profitez de la puissance du nouveau moteur CSS ultra-rapide avec variables natives.
+- **shadcn/ui Intégré** : Plus de 40 composants accessibles (WAI-ARIA) et stylisés prêts à l'emploi.
+- **Système de Thèmes Dynamique** : Support natif Dark/Light mode avec variables couleur **OKLCH** pour une cohérence parfaite.
+- **Design Premium** : Animations fluides, glassmorphism, et typographie moderne.
+- **Responsive Navigation** : Barre de navigation adaptative avec menu burger mobile intégré (Sheet).
+- **Showcase Inclus** : Pages de démonstration pour les boutons, formulaires, retours utilisateurs (toasts, modals) et affichage de données.
 
-Le projet utilise une approche moderne basée sur les **CSS Variables** et l'espace colorimétrique **OKLCH** pour des couleurs vibrantes et accessibles.
+## 🛠️ Stack Technique
 
-### Palette de Couleurs
-- **Primaire (Violet)**: Élégance et modernité.
-- **Secondaire (Turquoise)**: Fraîcheur et contraste.
-- **Accent (Bleu)**: Points d'intérêts visuels.
+- **Framework** : [Next.js 16](https://nextjs.org/)
+- **Bibliothèque UI** : [React 19](https://react.dev/)
+- **Styling** : [Tailwind CSS v4](https://tailwindcss.com/)
+- **Composants** : [shadcn/ui](https://ui.shadcn.com/)
+- **Icônes** : [Lucide React](https://lucide.dev/)
+- **Gestion de Thème** : [next-themes](https://github.com/pacocoursey/next-themes)
+- **Notifications** : [Sonner](https://sonner.emilkowal.ski/)
 
-### Configuration du Thème (`globals.css`)
-Le thème est entièrement configuré dans `src/app/globals.css`.
-Nous utilisons des variables CSS pour définir les couleurs, ce qui permet un basculement instantané et sans flash (FOUC) entre le mode clair et sombre.
+## 📦 Installation
 
-```css
-:root {
-  --primary-500: 60.1% 0.239 288.23; /* OKLCH Value */
-  /* ... */
-}
-```
+Suivez ces étapes pour lancer le projet localement :
 
-Pour modifier une couleur, ajustez simplement les valeurs OKLCH dans `:root` (Light) ou `.dark` (Dark).
+1. **Cloner le répertoire :**
+   ```bash
+   git clone https://github.com/neon-rah/next-tailwind-shadcn-starter-with-dark-mode.git
+   cd next-tailwind-shadcn-starter
+   ```
 
-### Mode Sombre / Clair
-Le basculement de thème est géré par `next-themes`.
-- Persistance via `localStorage`.
-- Support de la préférence système (`prefers-color-scheme`).
-- Composant `ThemeToggle` inclus.
+2. **Installer les dépendances :**
+   ```bash
+   pnpm install
+   # ou
+   npm install
+   ```
+
+3. **Lancer le serveur de développement :**
+   ```bash
+   pnpm dev
+   ```
+
+Ouvrez [http://localhost:3000](http://localhost:3000) pour voir le résultat.
+
+## 🎨 Personnalisation
+
+Le projet utilise des variables CSS basées sur l'espace colorimétrique **OKLCH** dans `src/app/globals.css`. Vous pouvez facilement modifier la palette de couleurs (Primary, Secondary, Accent) en ajustant ces variables pour qu'elles correspondent à votre identité de marque.
 
 ## 📂 Structure du Projet
 
-```
-src/
-├── app/
-│   ├── globals.css      # Définition du thème et styles globaux
-│   ├── layout.tsx       # Layout racine (ThemeProvider, Font)
-│   └── page.tsx         # Page de démonstration
-├── components/
-│   ├── ui/              # Composants atomiques (shadcn/ui)
-│   ├── theme-provider.tsx
-│   └── theme-toggle.tsx
-└── lib/
-    └── utils.ts         # Utilitaires (cn, clsx)
-```
-
-## 🛠️ Utilisation
-
-### Installation
-
-```bash
-pnpm install
-# ou
-npm install
-```
-
-### Lancement en développement
-
-```bash
-pnpm dev
-# ou
-npm run dev
-```
-
-Visitez [http://localhost:3000](http://localhost:3000).
-
-### Utilisation des Composants
-
-Tous les composants UI sont dans `src/components/ui`. Ils sont modulaires et peuvent être modifiés directement.
-
-Exemple d'utilisation d'un bouton "Premium" :
-
-```tsx
-import { Button } from "@/components/ui/button"
-
-export default function MyComponent() {
-  return (
-    <Button variant="premium" size="lg">
-      Action Principale
-    </Button>
-  )
-}
-```
-
-## 🧩 Composants Inclus
-
-- **Button**: Variantes default, outline, ghost, premium, destructif.
-- **Card**: Conteneurs avec styles glassmorphism possibles.
-- **Input / Textarea / Select**: Champs de formulaire stylisés.
-- **Dialog (Modal)**: Fenêtres modales accessibles.
-- **DropdownMenu**: Menus déroulants.
-- **Toast**: Notifications via `sonner`.
-- **Skeleton**: États de chargement.
-- **Badge**: Indicateurs de statut.
+- `src/app` : Routes et pages de l'application.
+- `src/components/ui` : Composants de base shadcn/ui.
+- `src/components/showcase` : Démonstrations interactives présentes sur la landing page.
+- `public` : Assets statiques (images, logos).
 
 ## 🤝 Contribution
 
-Contributions bienvenues ! Assurez-vous de respecter les conventions de nommage et l'architecture "Atomic Design" simplifiée.
+Les contributions sont les bienvenues ! N'hésitez pas à ouvrir une issue ou à soumettre une pull request.
+
+## ✍️ Auteur
+
+**Haingonirina RAHARISOA**
+- GitHub : [@neon-rah](https://github.com/neon-rah)
+- LinkedIn : [Haingonirina RAHARISOA](https://www.linkedin.com/in/haingonirina-raharisoa-69594b367)
 
 ---
-*Généré par Antigravity Assistant.*
+Fait avec ❤️ à Madagascar.

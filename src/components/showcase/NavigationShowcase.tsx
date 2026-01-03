@@ -10,9 +10,6 @@ import {
   MenubarRadioItem,
   MenubarSeparator,
   MenubarShortcut,
-  MenubarSub,
-  MenubarSubContent,
-  MenubarSubTrigger,
   MenubarTrigger,
 } from "@/components/ui/menubar";
 import {
@@ -37,7 +34,6 @@ import {
 } from "@/components/ui/tabs";
 import {
   Breadcrumb,
-  BreadcrumbEllipsis,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
@@ -54,7 +50,7 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 import { Button } from "@/components/ui/button";
-import { User, CreditCard, Settings, Keyboard, Users, Plus, Github, LifeBuoy, Cloud, Code } from "lucide-react";
+import { User, CreditCard, Settings, Users, Plus, Github, LifeBuoy, Cloud } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 export function NavigationShowcase() {
@@ -95,7 +91,7 @@ export function NavigationShowcase() {
             <MenubarTrigger>Vue</MenubarTrigger>
             <MenubarContent>
               <MenubarCheckboxItem>Toujours afficher la barre de favoris</MenubarCheckboxItem>
-              <MenubarCheckboxItem checked>Toujours afficher la barre d'état</MenubarCheckboxItem>
+              <MenubarCheckboxItem checked>Toujours afficher la barre d&apos;état</MenubarCheckboxItem>
             </MenubarContent>
           </MenubarMenu>
           <MenubarMenu>

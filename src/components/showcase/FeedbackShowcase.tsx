@@ -70,7 +70,7 @@ export function FeedbackShowcase() {
         <div className="space-y-4 p-4 border rounded-lg bg-card/50">
            <h3 className="text-lg font-medium">Overlays & Notifications</h3>
            <p className="text-sm text-muted-foreground mb-4">
-             Modales, panneaux latéraux et toasts pour l'interaction utilisateur.
+             Modales, panneaux latéraux et toasts pour l&apos;interaction utilisateur.
            </p>
            
            <div className="flex flex-wrap gap-4">
@@ -107,7 +107,7 @@ export function FeedbackShowcase() {
                 <SheetHeader>
                   <SheetTitle>Menu de configuration</SheetTitle>
                   <SheetDescription>
-                    Accédez à tous les paramètres de l'application depuis ce panneau latéral.
+                    Accédez à tous les paramètres de l&apos;application depuis ce panneau latéral.
                   </SheetDescription>
                 </SheetHeader>
                 <div className="py-6 space-y-4">
@@ -138,7 +138,7 @@ export function FeedbackShowcase() {
                <Button 
                 variant="outline" 
                 onClick={() => toast("Message simple", {
-                  description: "Ceci est un toast d'information basique."
+                  description: "Ceci est un toast d&apos;information basique."
                 })}
               >
                 Simple

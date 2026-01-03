@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Modern Next.js Starter",
-  description: "Next.js 15, Tailwind v4, Shadcn UI, OKLCH Theme",
+  description: "Next.js 16, Tailwind v4, Shadcn UI, OKLCH Theme",
 };
 
 export default function RootLayout({

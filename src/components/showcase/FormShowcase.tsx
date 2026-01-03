@@ -51,7 +51,7 @@ export function FormShowcase() {
             </div>
             
             <div className="space-y-2">
-              <Label>Niveau d'expérience</Label>
+              <Label>Niveau d&apos;expérience</Label>
               <Slider defaultValue={[50]} max={100} step={1} className="py-4" />
             </div>
           </div>
@@ -98,7 +98,7 @@ export function FormShowcase() {
             <Checkbox id="terms" />
             <div className="grid gap-1.5 leading-none">
               <Label htmlFor="terms" className="cursor-pointer">
-                Accepter les conditions d'utilisation
+                Accepter les conditions d&apos;utilisation
               </Label>
               <p className="text-sm text-muted-foreground">
                 Vous acceptez notre politique de confidentialité.

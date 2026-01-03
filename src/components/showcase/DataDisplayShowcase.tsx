@@ -4,7 +4,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -63,9 +62,9 @@ export function DataDisplayShowcase() {
       <div className="lg:col-span-1 space-y-6">
         <Card className="overflow-hidden">
           <CardHeader className="bg-muted/20">
-            <CardTitle>Membres de l'équipe</CardTitle>
+            <CardTitle>Membres de l&apos;équipe</CardTitle>
             <CardDescription>
-              Vue d'ensemble des collaborateurs actifs.
+              Vue d&apos;ensemble des collaborateurs actifs.
             </CardDescription>
           </CardHeader>
           <CardContent className="p-6">

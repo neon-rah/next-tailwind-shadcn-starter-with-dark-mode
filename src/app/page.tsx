@@ -225,7 +225,7 @@ export default function LandingPage() {
               </div>
               <h3 className="text-xl font-semibold mb-2">Performance Maximale</h3>
               <p className="text-muted-foreground">
-                Propulsé par Next.js 15 (Turbopack) et React 19. Architecture optimisée pour le SEO et la vitesse de chargement instantanée.
+                Propulsé par Next.js 16 (Turbopack) et React 19. Architecture optimisée pour le SEO et la vitesse de chargement instantanée.
               </p>
             </Card>
 
@@ -245,7 +245,7 @@ export default function LandingPage() {
               </div>
               <h3 className="text-xl font-semibold mb-2">Composants Premium</h3>
               <p className="text-muted-foreground">
-                Intégration complète de shadcn/ui. Plus de 40 composants accessibles (WAI-ARIA), réactifs et personnalisables prêts à l'emploi.
+                Intégration complète de shadcn/ui. Plus de 40 composants accessibles (WAI-ARIA), réactifs et personnalisables prêts à l&apos;emploi.
               </p>
             </Card>
           </div>
@@ -268,7 +268,7 @@ export default function LandingPage() {
                    <p className="text-lg text-muted-foreground leading-relaxed">
                      Un support natif pour le changement de thème avec <code className="bg-muted px-1 py-0.5 rounded">next-themes</code>. 
                      Basculez instantanément entre les modes ou laissez le système décider. 
-                     Les couleurs s'adaptent automatiquement grâce à nos variables CSS OKLCH.
+                     Les couleurs s&apos;adaptent automatiquement grâce à nos variables CSS OKLCH.
                    </p>
                    
                    <div className="flex flex-col gap-4">
@@ -278,7 +278,7 @@ export default function LandingPage() {
                          </div>
                          <div>
                             <h4 className="font-semibold">Mode Clair</h4>
-                            <p className="text-sm text-muted-foreground">Optimisé pour la lisibilité, la clarté et l'énergie.</p>
+                            <p className="text-sm text-muted-foreground">Optimisé pour la lisibilité, la clarté et l&apos;énergie.</p>
                          </div>
                       </div>
                       <div className="flex items-center gap-4 p-4 rounded-lg border bg-background/50 backdrop-blur hover:border-indigo-500/50 transition-colors">
@@ -321,7 +321,7 @@ export default function LandingPage() {
                 Palette Intelligente OKLCH
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Un système de couleurs sémantique qui s'adapte parfaitement aux modes sombre et clair 
+                Un système de couleurs sémantique qui s&apos;adapte parfaitement aux modes sombre et clair 
                 tout en assurant une accessibilité optimale.
               </p>
            </div>
@@ -381,7 +381,7 @@ export default function LandingPage() {
                        />
                     ))}
                  </div>
-                 <p className="text-xs text-muted-foreground mt-2">Pour les alertes et les points d'attention.</p>
+                 <p className="text-xs text-muted-foreground mt-2">Pour les alertes et les points d&apos;attention.</p>
               </div>
 
               {/* Neutrals */}
@@ -413,7 +413,7 @@ export default function LandingPage() {
                  Bibliothèque de Composants
                </h2>
                <p className="text-muted-foreground max-w-2xl mx-auto">
-                 Plus de 40 composants pré-configurés, accessibles et prêts à l'emploi.
+                 Plus de 40 composants pré-configurés, accessibles et prêts à l&apos;emploi.
                </p>
              </div>
 
@@ -527,7 +527,7 @@ export default function LandingPage() {
               <Card className="p-6 md:col-span-2 bg-neutral-950 text-neutral-50 border-neutral-800">
                  <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
                    <Terminal className="h-5 w-5 text-green-400" />
-                   Commandes d'installation
+                   Commandes d&apos;installation
                  </h3>
                  <div className="space-y-4 font-mono text-sm">
                     <div className="space-y-2">
