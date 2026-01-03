@@ -18,7 +18,7 @@ export function ThemeToggle() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon" className="group rounded-full border-primary/20 bg-primary/5 hover:bg-primary/10 hover:border-primary/50 transition-all duration-300">
+        <Button variant="outline" size="icon" className="group rounded-md border-primary/20 bg-primary/5 hover:bg-primary/10 hover:border-primary/50 transition-all duration-300">
           <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all group-hover:text-primary dark:-rotate-90 dark:scale-0" />
           <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all group-hover:text-primary dark:rotate-0 dark:scale-100" />
           <span className="sr-only">Changer de thème</span>
