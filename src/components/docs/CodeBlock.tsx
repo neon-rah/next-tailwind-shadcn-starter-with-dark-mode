@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Highlight, themes } from "prism-react-renderer";
+import type { Language } from "prism-react-renderer";
 import { useTheme } from "next-themes";
 
 interface CodeBlockProps {
@@ -16,11 +17,13 @@ interface CodeBlockProps {
 export function CodeBlock({ code, language = "tsx", className }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // Use useSyncExternalStore to detect client-side mount without triggering
+  // the setState-in-effect lint rule.
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(code);
@@ -47,7 +50,7 @@ export function CodeBlock({ code, language = "tsx", className }: CodeBlockProps)
       </div>
       <div className="p-4 overflow-x-auto max-w-full">
         {mounted ? (
-          <Highlight theme={currentTheme} code={code} language={language as any}>
+          <Highlight theme={currentTheme} code={code} language={language as Language}>
             {({ className: highlightClass, style, tokens, getLineProps, getTokenProps }) => (
               <pre className={cn("text-sm font-mono whitespace-pre", highlightClass)} style={{ ...style, backgroundColor: 'transparent' }}>
                 <code className="block w-max min-w-full">
