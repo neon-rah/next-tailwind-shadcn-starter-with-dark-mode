@@ -505,7 +505,7 @@ export function NavDemo() {
                   </NavigationMenuContent>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
-                  <Link href="/docs" passHref>
+                  <Link href="/docs" legacyBehavior passHref>
                     <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                       Documentation
                     </NavigationMenuLink>
