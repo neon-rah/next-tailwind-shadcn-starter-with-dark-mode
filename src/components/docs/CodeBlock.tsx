@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Highlight, themes } from "prism-react-renderer";
+import { useTheme } from "next-themes";
 
 interface CodeBlockProps {
   code: string;
@@ -13,12 +15,21 @@ interface CodeBlockProps {
 
 export function CodeBlock({ code, language = "tsx", className }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(code);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+
+  // Determine which theme to use. vsDark and github/vsLight are excellent and modern.
+  const currentTheme = resolvedTheme === "light" ? themes.github : themes.vsDark;
 
   return (
     <div className={cn("relative group rounded-lg overflow-hidden bg-zinc-50 dark:bg-neutral-950 border border-zinc-200 dark:border-neutral-800 w-full min-w-0", className)}>
@@ -35,10 +46,29 @@ export function CodeBlock({ code, language = "tsx", className }: CodeBlockProps)
         </Button>
       </div>
       <div className="p-4 overflow-x-auto max-w-full">
-        <pre className="text-sm font-mono text-zinc-800 dark:text-neutral-300 whitespace-pre">
-          <code className="block w-max min-w-full">{code}</code>
-        </pre>
+        {mounted ? (
+          <Highlight theme={currentTheme} code={code} language={language as any}>
+            {({ className: highlightClass, style, tokens, getLineProps, getTokenProps }) => (
+              <pre className={cn("text-sm font-mono whitespace-pre", highlightClass)} style={{ ...style, backgroundColor: 'transparent' }}>
+                <code className="block w-max min-w-full">
+                  {tokens.map((line, i) => (
+                    <div key={i} {...getLineProps({ line })}>
+                      {line.map((token, key) => (
+                        <span key={key} {...getTokenProps({ token })} />
+                      ))}
+                    </div>
+                  ))}
+                </code>
+              </pre>
+            )}
+          </Highlight>
+        ) : (
+          <pre className="text-sm font-mono text-zinc-800 dark:text-neutral-300 whitespace-pre">
+            <code className="block w-max min-w-full">{code}</code>
+          </pre>
+        )}
       </div>
     </div>
   );
 }
+
