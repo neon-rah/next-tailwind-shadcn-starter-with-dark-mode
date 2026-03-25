@@ -23,9 +23,9 @@ const navItems = [
   },
 ];
 
-export function DocsSidebar() {
+export function DocsSidebar({ className }: { className?: string }) {
   return (
-    <aside className="fixed top-16 z-30 hidden w-full shrink-0 border-r md:sticky md:block md:w-[240px] lg:w-[280px] h-[calc(100vh-4rem)] overflow-y-auto bg-background/50 backdrop-blur">
+    <aside className={cn("fixed top-16 z-30 hidden w-full shrink-0 border-r md:sticky md:block md:w-[240px] lg:w-[280px] h-[calc(100vh-4rem)] overflow-y-auto bg-background/50 backdrop-blur", className)}>
       <div className="py-6 pr-6 pl-4 h-full">
         <div className="mb-6 flex items-center gap-2 font-semibold">
           <BookOpen className="w-5 h-5 text-primary" />

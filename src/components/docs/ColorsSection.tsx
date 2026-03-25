@@ -78,7 +78,7 @@ toast.info("Mise à jour disponible");`;
         <p className="text-muted-foreground text-sm">
           Il existe des utilitaires pratiques <code>gradient-primary</code>, <code>gradient-success</code>, etc. dans le fichier globals.css. Voici le rendu :
         </p>
-        <div className="flex gap-4 mb-4">
+        <div className="flex flex-col sm:flex-row gap-4 mb-4">
           <div className="gradient-primary text-white p-4 rounded-lg flex-1 text-center font-medium shadow-primary/20 shadow-lg">Dégradé Primaire</div>
           <div className="gradient-success text-white p-4 rounded-lg flex-1 text-center font-medium shadow-success/20 shadow-lg">Dégradé Success</div>
         </div>

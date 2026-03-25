@@ -50,28 +50,8 @@ import { DataDisplayShowcase } from "@/components/showcase/DataDisplayShowcase";
 import { NavigationShowcase } from "@/components/showcase/NavigationShowcase";
 import { toast } from "sonner";
 
-// Personal Information
-export const personalInfo = {
-  name: 'Haingonirina RAHARISOA',
-  title: {
-    fr: 'Développeur Full Stack Junior Next, Nest and Spring Boot',
-  },
-  location: {
-    fr: 'Fianarantsoa, Madagascar'
-  },
-  email: 'haingonirina301@gmail.com',
-  phone: '+261 38 71 110 11',
-  social: {
-    github: 'https://www.github.com/neon-rah',
-    linkedin: 'https://www.linkedin.com/in/haingonirina-raharisoa-69594b367',
-    whatsapp: '+261 38 71 110 11',
-  },
-  availability: {
-    fr: 'Disponible pour opportunités'
-  }
-};
-
-export const PROJECT_REPOSITORY = "https://github.com/neon-rah/next-tailwind-shadcn-starter-with-dark-mode.git"
+import { personalInfo, PROJECT_REPOSITORY } from "@/lib/constants";
+import { Footer } from "@/components/docs/Footer";
 
 export default function LandingPage() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -96,13 +76,13 @@ export default function LandingPage() {
       {/* Navbar / Header */}
       <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <div className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-primary to-secondary shadow-lg shadow-primary/20">
                <Box className="h-5 w-5 text-white" />
             </div>
             <span className="font-bold text-lg tracking-tight">Neon Starter</span>
             <Badge variant="secondary" className="hidden sm:inline-flex text-[10px] h-5 px-1.5 rounded-md">v1.0</Badge>
-          </div>
+          </Link>
           
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-6">
@@ -438,27 +418,27 @@ export default function LandingPage() {
              </div>
 
              <Tabs defaultValue="interactives" className="w-full space-y-8">
-               <div className="flex justify-center">
-                  <ScrollArea className="max-w-[100vw]">
-                     <TabsList className="grid w-full h-auto grid-cols-4 min-w-[500px] p-2 bg-background/80 backdrop-blur rounded-xl border shadow-sm">
-                       <TabsTrigger value="interactives" className="py-3 data-[state=active]:bg-primary/10 data-[state=active]:text-primary font-medium rounded-lg transition-all">
-                         <MousePointer2 className="w-4 h-4 mr-2" />
-                         Intéractions
-                       </TabsTrigger>
-                       <TabsTrigger value="forms" className="py-3 data-[state=active]:bg-secondary/10 data-[state=active]:text-secondary-600 dark:data-[state=active]:text-secondary font-medium rounded-lg transition-all">
-                         <Command className="w-4 h-4 mr-2" />
-                         Formulaires
-                       </TabsTrigger>
-                       <TabsTrigger value="data" className="py-3 data-[state=active]:bg-accent/10 data-[state=active]:text-accent font-medium rounded-lg transition-all">
-                         <Database className="w-4 h-4 mr-2" />
-                         Données
-                       </TabsTrigger>
-                       <TabsTrigger value="navigation" className="py-3 data-[state=active]:bg-neutral-200 dark:data-[state=active]:bg-neutral-800 font-medium rounded-lg transition-all">
-                         <Menu className="w-4 h-4 mr-2" />
-                         Navigation
-                       </TabsTrigger>
-                     </TabsList>
-                  </ScrollArea>
+               <div className="w-full overflow-x-auto pb-4 -mb-4">
+                 <div className="w-max mx-auto min-w-full">
+                   <TabsList className="flex w-full h-auto p-2 bg-background/80 backdrop-blur rounded-xl border shadow-sm">
+                     <TabsTrigger value="interactives" className="py-3 flex-1 data-[state=active]:bg-primary/10 data-[state=active]:text-primary font-medium rounded-lg transition-all">
+                       <MousePointer2 className="w-4 h-4 mr-2" />
+                       Intéractions
+                     </TabsTrigger>
+                     <TabsTrigger value="forms" className="py-3 flex-1 data-[state=active]:bg-secondary/10 data-[state=active]:text-secondary-600 dark:data-[state=active]:text-secondary font-medium rounded-lg transition-all">
+                       <Command className="w-4 h-4 mr-2" />
+                       Formulaires
+                     </TabsTrigger>
+                     <TabsTrigger value="data" className="py-3 flex-1 data-[state=active]:bg-accent/10 data-[state=active]:text-accent font-medium rounded-lg transition-all">
+                       <Database className="w-4 h-4 mr-2" />
+                       Données
+                     </TabsTrigger>
+                     <TabsTrigger value="navigation" className="py-3 flex-1 data-[state=active]:bg-neutral-200 dark:data-[state=active]:bg-neutral-800 font-medium rounded-lg transition-all">
+                       <Menu className="w-4 h-4 mr-2" />
+                       Navigation
+                     </TabsTrigger>
+                   </TabsList>
+                 </div>
                </div>
 
                <div className="mt-8">
@@ -519,7 +499,7 @@ export default function LandingPage() {
                  </ul>
               </Card>
 
-              <Card className="p-6">
+              <Card className="p-6 overflow-hidden">
                  <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
                    <Download className="h-5 w-5 text-secondary" />
                    Cloner le projet
@@ -534,7 +514,7 @@ export default function LandingPage() {
                         <Button 
                           size="icon" 
                           variant="ghost" 
-                          className="absolute right-1 top-1 h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="absolute right-1 top-1 h-7 w-7 opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity bg-background/50 hover:bg-background/80"
                           onClick={() => copyToClipboard('git clone https://github.com/neon-rah/next-tailwind-shadcn-starter.git')}
                         >
                           <Copy className="h-3 w-3" />
@@ -544,7 +524,7 @@ export default function LandingPage() {
                  </div>
               </Card>
 
-              <Card className="p-6 md:col-span-2 bg-neutral-950 text-neutral-50 border-neutral-800">
+              <Card className="p-4 sm:p-6 md:col-span-2 bg-neutral-950 text-neutral-50 border-neutral-800 overflow-hidden">
                  <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
                    <Terminal className="h-5 w-5 text-green-400" />
                    Commandes d&apos;installation
@@ -552,30 +532,30 @@ export default function LandingPage() {
                  <div className="space-y-4 font-mono text-sm">
                     <div className="space-y-2">
                        <p className="text-neutral-400"># 1. Accéder au dossier</p>
-                       <div className="flex items-center justify-between group rounded p-2 hover:bg-neutral-900 transition-colors">
-                          <span>cd next-tailwind-shadcn-starter</span>
+                       <div className="flex items-center justify-between gap-2 group rounded p-2 hover:bg-neutral-900 transition-colors">
+                          <span className="truncate">cd next-tailwind-shadcn-starter</span>
                           <Copy 
-                            className="h-4 w-4 opacity-0 group-hover:opacity-100 cursor-pointer text-neutral-400 hover:text-white" 
+                            className="h-4 w-4 shrink-0 opacity-100 md:opacity-0 group-hover:opacity-100 cursor-pointer text-neutral-400 hover:text-white" 
                             onClick={() => copyToClipboard('cd next-tailwind-shadcn-starter')}
                           />
                        </div>
                     </div>
                     <div className="space-y-2">
                        <p className="text-neutral-400"># 2. Installer les dépendances</p>
-                       <div className="flex items-center justify-between group rounded p-2 hover:bg-neutral-900 transition-colors">
-                          <span>pnpm install</span>
+                       <div className="flex items-center justify-between gap-2 group rounded p-2 hover:bg-neutral-900 transition-colors">
+                          <span className="truncate">pnpm install</span>
                           <Copy 
-                            className="h-4 w-4 opacity-0 group-hover:opacity-100 cursor-pointer text-neutral-400 hover:text-white" 
+                            className="h-4 w-4 shrink-0 opacity-100 md:opacity-0 group-hover:opacity-100 cursor-pointer text-neutral-400 hover:text-white" 
                             onClick={() => copyToClipboard('pnpm install')}
                           />
                        </div>
                     </div>
                     <div className="space-y-2">
                        <p className="text-neutral-400"># 3. Lancer le serveur de développement</p>
-                       <div className="flex items-center justify-between group rounded p-2 hover:bg-neutral-900 transition-colors">
-                          <span>pnpm dev</span>
+                       <div className="flex items-center justify-between gap-2 group rounded p-2 hover:bg-neutral-900 transition-colors">
+                          <span className="truncate">pnpm dev</span>
                           <Copy 
-                            className="h-4 w-4 opacity-0 group-hover:opacity-100 cursor-pointer text-neutral-400 hover:text-white" 
+                            className="h-4 w-4 shrink-0 opacity-100 md:opacity-0 group-hover:opacity-100 cursor-pointer text-neutral-400 hover:text-white" 
                             onClick={() => copyToClipboard('pnpm dev')}
                           />
                        </div>
@@ -585,91 +565,7 @@ export default function LandingPage() {
            </div>
         </section>
 
-        {/* FOOTER */}
-        <footer className="border-t bg-background/50 backdrop-blur pt-12 pb-8">
-            <div className="container px-4">
-               <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4 mb-12">
-                  <div className="space-y-4">
-                     <div className="flex items-center gap-2">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-primary to-secondary">
-                          <Box className="h-5 w-5 text-white" />
-                        </div>
-                        <span className="font-bold text-lg">Neon Starter</span>
-                     </div>
-                     <p className="text-sm text-muted-foreground leading-relaxed">
-                        Le template ultime pour vos prochains projets web. Moderne, rapide et performant.
-                     </p>
-                  </div>
-
-                  <div className="space-y-4">
-                     <h4 className="font-semibold text-foreground">Contact</h4>
-                     <ul className="space-y-3 text-sm text-muted-foreground">
-                        <li className="flex items-center gap-3 hover:text-primary transition-colors cursor-pointer group">
-                           <div className="flex h-8 w-8 items-center justify-center rounded-md bg-muted group-hover:bg-primary/10 transition-colors">
-                              <Mail className="h-4 w-4 text-primary" />
-                           </div>
-                           {personalInfo.email}
-                        </li>
-                        <li className="flex items-center gap-3 hover:text-primary transition-colors cursor-pointer group">
-                           <div className="flex h-8 w-8 items-center justify-center rounded-md bg-muted group-hover:bg-primary/10 transition-colors">
-                              <Phone className="h-4 w-4 text-primary" />
-                           </div>
-                           {personalInfo.phone}
-                        </li>
-                        <li className="flex items-center gap-3 hover:text-primary transition-colors cursor-pointer group">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-muted group-hover:bg-primary/10 transition-colors">
-                              <MapPin className="h-4 w-4 text-primary" />
-                           </div>
-                           {personalInfo.location.fr}
-                        </li>
-                     </ul>
-                  </div>
-
-                  <div className="space-y-4">
-                     <h4 className="font-semibold text-foreground">Réseaux</h4>
-                     <div className="flex gap-2">
-                        <Button variant="outline" size="icon" className="h-10 w-10 rounded-md hover:bg-primary/10 hover:text-primary hover:border-primary/50 transition-all" asChild>
-                           <a href={personalInfo.social.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-                              <Github className="h-5 w-5" />
-                           </a>
-                        </Button>
-                        <Button variant="outline" size="icon" className="h-10 w-10 rounded-md hover:bg-primary/10 hover:text-primary hover:border-primary/50 transition-all" asChild>
-                           <a href={personalInfo.social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                              <Linkedin className="h-5 w-5" />
-                           </a>
-                        </Button>
-                        <Button variant="outline" size="icon" className="h-10 w-10 rounded-md hover:bg-primary/10 hover:text-primary hover:border-primary/50 transition-all" asChild>
-                           <a href={`https://wa.me/${personalInfo.social.whatsapp.replace(/\s+/g, '')}`} target="_blank" rel="noreferrer" aria-label="WhatsApp">
-                              <MessageCircle className="h-5 w-5" />
-                           </a>
-                        </Button>
-                     </div>
-                  </div>
-                  
-                  <div className="space-y-4">
-                     <h4 className="font-semibold text-foreground">Statut</h4>
-                     <div className="flex items-center gap-2 text-sm text-green-500 font-medium bg-green-500/10 px-3 py-1 rounded-full w-fit">
-                        <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                        {personalInfo.availability.fr}
-                     </div>
-                     <p className="text-xs text-muted-foreground mt-2">
-                       {personalInfo.title.fr}
-                     </p>
-                  </div>
-               </div>
-               
-               <Separator className="mb-8" />
-               
-               <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
-                  <p className="text-sm text-muted-foreground">
-                    © {new Date().getFullYear()} {personalInfo.name}. Tous droits réservés.
-                  </p>
-                  <p className="text-sm text-muted-foreground flex items-center gap-1">
-                    Fait avec <span className="text-red-500">♥</span> à Madagascar
-                  </p>
-               </div>
-            </div>
-        </footer>
+        <Footer />
       </main>
       <Toaster />
     </div>
