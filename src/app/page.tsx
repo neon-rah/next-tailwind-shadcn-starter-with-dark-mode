@@ -25,8 +25,10 @@ import {
   MessageCircle,
   Sun,
   Moon,
-  Laptop
+  Laptop,
+  BookOpen
 } from "lucide-react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -110,6 +112,10 @@ export default function LandingPage() {
                    {link.label}
                  </a>
                ))}
+               <Link href="/docs" className="hover:text-primary transition-colors font-semibold flex items-center gap-1">
+                 <BookOpen className="h-4 w-4" />
+                 Docs
+               </Link>
              </div>
              
              <div className="flex items-center gap-2 ml-2">
@@ -150,6 +156,14 @@ export default function LandingPage() {
                       {link.label}
                     </a>
                   ))}
+                  <Link 
+                    href="/docs" 
+                    className="text-lg font-bold text-primary hover:text-primary/80 transition-colors py-2 border-b border-muted/50 flex items-center gap-2"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    <BookOpen className="h-5 w-5" />
+                    Documentation
+                  </Link>
                   <Button className="mt-4 gap-2" asChild>
                      <a href={PROJECT_REPOSITORY} target="_blank" rel="noopener noreferrer">
                        <Github className="h-4 w-4" />
@@ -188,7 +202,13 @@ export default function LandingPage() {
              </p>
              
              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in delay-300">
-                <Button size="lg" className="h-12 px-8 text-base shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all" asChild>
+                <Button size="lg" className="h-12 px-8 text-base shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all font-semibold" asChild>
+                  <Link href="/docs">
+                    <BookOpen className="mr-2 h-4 w-4" />
+                    Explorer la Documentation
+                  </Link>
+                </Button>
+                <Button size="lg" variant="secondary" className="h-12 px-8 text-base shadow-lg shadow-secondary/10 hover:shadow-secondary/20 transition-all" asChild>
                   <a href="#installation">
                     <Download className="mr-2 h-4 w-4" />
                     Installation
@@ -197,7 +217,7 @@ export default function LandingPage() {
                  <Button size="lg" variant="outline" className="h-12 px-8 text-base bg-background/50 backdrop-blur" asChild>
                   <a href={PROJECT_REPOSITORY} target="_blank" rel="noopener noreferrer">
                     <Github className="mr-2 h-4 w-4" />
-                    GitHub Repository
+                    GitHub
                   </a>
                 </Button>
              </div>
