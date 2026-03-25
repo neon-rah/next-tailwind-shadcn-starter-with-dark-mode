@@ -32,6 +32,25 @@ const Toaster = ({ ...props }: ToasterProps) => {
           "--border-radius": "var(--radius)",
         } as React.CSSProperties
       }
+      toastOptions={{
+        classNames: {
+          toast:
+            "group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg",
+          description: "group-[.toast]:text-muted-foreground",
+          actionButton:
+            "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
+          cancelButton:
+            "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground",
+          success:
+            "!bg-success-50 !border-success-200 !text-success-900 dark:!bg-success-950 dark:!border-success-800 dark:!text-success-50",
+          error:
+            "!bg-error-50 !border-error-200 !text-error-900 dark:!bg-error-950 dark:!border-error-800 dark:!text-error-50",
+          warning:
+            "!bg-warning-50 !border-warning-200 !text-warning-900 dark:!bg-warning-950 dark:!border-warning-800 dark:!text-warning-50",
+          info:
+            "!bg-info-50 !border-info-200 !text-info-900 dark:!bg-info-950 dark:!border-info-800 dark:!text-info-50",
+        },
+      }}
       {...props}
     />
   )

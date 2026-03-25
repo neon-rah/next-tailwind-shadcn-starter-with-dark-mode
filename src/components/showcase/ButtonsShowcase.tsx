@@ -22,7 +22,7 @@ export function ButtonsShowcase() {
           <Button>Primary Action</Button>
           <Button variant="secondary">Secondary</Button>
           <Button variant="destructive">
-            <Trash2 className="mr-2 h-4 w-4" />
+            <Trash2 className="h-4 w-4" />
             Delete
           </Button>
           <Button variant="outline">Outline</Button>
@@ -66,7 +66,7 @@ export function ButtonsShowcase() {
         <div className="space-y-4">
           <div className="flex items-center gap-4">
             <Toggle aria-label="Toggle example">
-              <ThumbsUp className="h-4 w-4 mr-2" />
+              <ThumbsUp className="h-4 w-4" />
               Like
             </Toggle>
             <Toggle variant="outline" aria-label="Toggle outline">
