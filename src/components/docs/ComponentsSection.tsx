@@ -15,7 +15,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -31,6 +30,14 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import Link from "next/link";
+
+const PreviewWrapper = ({ children }: { children: React.ReactNode }) => (
+  <div className="relative z-10 flex items-center justify-center p-4 sm:p-8 border-b rounded-t-lg bg-card/50 backdrop-blur overflow-visible">
+    <div className="w-full flex justify-center overflow-visible">
+      {children}
+    </div>
+  </div>
+);
 
 export function ComponentsSection() {
   const codeButton = `import { Button } from "@/components/ui/button"
@@ -253,14 +260,6 @@ export function NavDemo() {
   )
 }`;
 
-  const PreviewWrapper = ({ children }: { children: React.ReactNode }) => (
-    <div className="relative z-10 flex items-center justify-center p-4 sm:p-8 border-b rounded-t-lg bg-card/50 backdrop-blur overflow-visible">
-      <div className="w-full flex justify-center overflow-visible">
-        {children}
-      </div>
-    </div>
-  );
-
   return (
     <section id="components" className="space-y-6 mt-16 pb-8 border-b">
       <div className="flex items-center gap-2 mb-6 border-b pb-2">
@@ -275,7 +274,7 @@ export function NavDemo() {
       {/* BUTTONS */}
       <div className="space-y-4 mt-10">
         <h3 className="text-xl font-semibold">1. Buttons</h3>
-        <p className="text-muted-foreground text-sm">Le composant fondamental d'action. Les variantes principales :</p>
+        <p className="text-muted-foreground text-sm">Le composant fondamental d&apos;action. Les variantes principales :</p>
         <div className="rounded-lg shadow-sm flex flex-col border">
           <PreviewWrapper>
             <div className="flex flex-wrap gap-4 items-center justify-center">
@@ -340,7 +339,7 @@ export function NavDemo() {
           <PreviewWrapper>
             <div className="flex flex-col sm:flex-row w-full max-w-sm items-center gap-2">
               <Input type="email" placeholder="Email" className="w-full" />
-              <Button type="submit" className="w-full sm:w-auto">S'abonner</Button>
+              <Button type="submit" className="w-full sm:w-auto">S&apos;abonner</Button>
             </div>
           </PreviewWrapper>
           <CodeBlock code={codeForm} language="tsx" className="border-t-0 rounded-t-none" />
@@ -350,7 +349,7 @@ export function NavDemo() {
       {/* CARDS */}
       <div className="space-y-4 mt-10">
         <h3 className="text-xl font-semibold">5. Cards</h3>
-        <p className="text-muted-foreground text-sm">Conteneurs essentiels pour diviser visuellement l'application.</p>
+        <p className="text-muted-foreground text-sm">Conteneurs essentiels pour diviser visuellement l&apos;application.</p>
          <div className="rounded-lg shadow-sm flex flex-col border">
           <PreviewWrapper>
             <Card className="w-full max-w-[350px]">
@@ -375,7 +374,7 @@ export function NavDemo() {
       <div className="space-y-4 mt-10">
         <h3 className="text-xl font-semibold">6. Theme Toggle</h3>
         <p className="text-muted-foreground text-sm">
-          Un bouton intelligent prêt à l'emploi qui bascule entre le thème sombre, clair, ou système grâce au support de `next-themes`.
+          Un bouton intelligent prêt à l&apos;emploi qui bascule entre le thème sombre, clair, ou système grâce au support de `next-themes`.
         </p>
         <div className="rounded-lg shadow-sm flex flex-col border">
           <PreviewWrapper>
@@ -506,7 +505,7 @@ export function NavDemo() {
                   </NavigationMenuContent>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
-                  <Link href="/docs" legacyBehavior passHref>
+                  <Link href="/docs" passHref>
                     <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                       Documentation
                     </NavigationMenuLink>

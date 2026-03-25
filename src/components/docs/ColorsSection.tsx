@@ -30,7 +30,7 @@ toast.info("Mise à jour disponible");`;
       <div className="space-y-6">
         <h3 className="text-xl font-semibold">1. Variables de base</h3>
         <p className="text-muted-foreground text-sm">
-          Chaque couleur possède un nom sémantique qu'il est possible d'utiliser via de simples classes tailwind (<code>bg-*</code>, <code>text-*</code>, <code>border-*</code>).
+          Chaque couleur possède un nom sémantique qu&apos;il est possible d&apos;utiliser via de simples classes tailwind (<code>bg-*</code>, <code>text-*</code>, <code>border-*</code>).
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4">
@@ -88,7 +88,7 @@ toast.info("Mise à jour disponible");`;
       <div className="space-y-6 mt-10">
         <h3 className="text-xl font-semibold">3. Toasts Colors (Sonner)</h3>
         <p className="text-muted-foreground text-sm">
-          Les toasts s'adaptent dynamiquement en fonction du type de message :
+          Les toasts s&apos;adaptent dynamiquement en fonction du type de message :
         </p>
         <CodeBlock code={codeToast} language="tsx" />
       </div>

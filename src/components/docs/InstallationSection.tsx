@@ -10,7 +10,7 @@ export function InstallationSection() {
         <h2 className="text-3xl font-bold tracking-tight">Installation</h2>
       </div>
       <p className="text-lg text-muted-foreground">
-        Commencez par cloner le dépôt et installer les dépendances. L'architecture est prête à être utilisée.
+        Commencez par cloner le dépôt et installer les dépendances. L&apos;architecture est prête à être utilisée.
       </p>
 
       <div className="space-y-4">

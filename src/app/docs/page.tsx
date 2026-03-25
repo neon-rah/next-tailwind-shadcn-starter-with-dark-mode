@@ -9,8 +9,7 @@ import {
   Menu, 
   MousePointer2, 
   Command, 
-  Database, 
-  Home 
+  Database 
 } from "lucide-react";
 import Link from "next/link";
 import { Toaster } from "@/components/ui/sonner";
@@ -76,7 +75,7 @@ export default function DocsPage() {
           <div className="mb-12">
             <h1 className="text-4xl lg:text-5xl tracking-tight font-extrabold mb-4">Documentation</h1>
             <p className="text-xl text-muted-foreground">
-              Guide complet du développeur pour l'utilisation, la configuration et la personnalisation de Neon Starter avec des exemples.
+              Guide complet du développeur pour l&apos;utilisation, la configuration et la personnalisation de Neon Starter avec des exemples.
             </p>
           </div>
 

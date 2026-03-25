@@ -18,11 +18,6 @@ import {
   Download,
   CheckCircle2,
   Copy,
-  Mail,
-  Phone,
-  MapPin,
-  Linkedin,
-  MessageCircle,
   Sun,
   Moon,
   Laptop,
@@ -33,7 +28,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Card } from "@/components/ui/card";
 import {
   Sheet,
@@ -50,7 +44,7 @@ import { DataDisplayShowcase } from "@/components/showcase/DataDisplayShowcase";
 import { NavigationShowcase } from "@/components/showcase/NavigationShowcase";
 import { toast } from "sonner";
 
-import { personalInfo, PROJECT_REPOSITORY } from "@/lib/constants";
+import { PROJECT_REPOSITORY } from "@/lib/constants";
 import { Footer } from "@/components/docs/Footer";
 
 export default function LandingPage() {
