@@ -14,6 +14,14 @@
 - **Responsive Navigation** : Barre de navigation adaptative avec menu burger mobile intégré (Sheet).
 - **Showcase Inclus** : Pages de démonstration pour les boutons, formulaires, retours utilisateurs (toasts, modals) et affichage de données.
 
+## 📚 Documentation Interne
+
+Ce starter inclut une page de documentation interne accessible via `/docs`. Elle présente tous les composants disponibles et leur utilisation.
+
+> **Note :** Si vous souhaitez nettoyer le projet pour la production, vous pouvez supprimer en toute sécurité :
+> - La page de documentation : dossier `src/app/docs`
+> - Les composants de présentation : dossiers `src/components/showcase` et `src/components/docs`
+
 ## 🛠️ Stack Technique
 
 - **Framework** : [Next.js 16](https://nextjs.org/)
